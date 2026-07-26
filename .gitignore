@@ -2,3 +2,4 @@ build/
 dist/
 __pycache__/
 *.pyc
+ashbrook_village_pygame.spec
