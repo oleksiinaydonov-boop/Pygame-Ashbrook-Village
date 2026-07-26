@@ -1,0 +1,22 @@
+[
+    {
+        "name": "Thomas",
+        "job": "Farmer",
+        "age": 37
+    },
+    {
+        "name": "Edmund",
+        "job": "Blacksmith",
+        "age": 51
+    },
+    {
+        "name": "Mary",
+        "job": "Baker",
+        "age": 29
+    },
+    {
+        "name": "Oleksii",
+        "job": "Blacksmith",
+        "age": 32
+    }
+]
