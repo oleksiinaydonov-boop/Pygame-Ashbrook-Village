@@ -111,9 +111,31 @@ def draw_treasury():
     screen.blit(gold, gold_rect)
 
 
-villagers_file = resource_path("Villagers.json")
+# Determine where to save villagers
+if getattr(sys, "frozen", False):
+    # Running as an EXE
+    villagers_file = os.path.join(
+        os.path.dirname(sys.executable),
+        "villagers.json"
+    )
+else:
+    # Running from Python
+    villagers_file = "villagers.json"
+
+
+# Create save file if it doesn't exist
+if not os.path.exists(villagers_file):
+    with open(resource_path("Villagers.json"), "r") as file:
+        villagers = json.load(file)
+
+    with open(villagers_file, "w") as file:
+        json.dump(villagers, file, indent=4)
+
+
+# Load villagers
 with open(villagers_file, "r") as file:
     villagers = json.load(file)
+
 
 def save_villagers():
     with open(villagers_file, "w") as file:
