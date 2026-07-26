@@ -13,10 +13,5 @@
         "name": "Mary",
         "job": "Baker",
         "age": 29
-    },
-    {
-        "name": "Oleksii",
-        "job": "Blacksmith",
-        "age": 32
     }
 ]

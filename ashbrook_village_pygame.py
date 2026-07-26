@@ -16,6 +16,19 @@
 # Created by Oleksii Naydonov
 # ============================================
 
+import os
+import sys
+
+def resource_path(relative_path):
+    """Get absolute path to resource, works for development and PyInstaller. """
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.abspath(".")
+
+    return os.path.join(base_path, relative_path)
+
+
 import json
 
 import pygame
@@ -26,17 +39,14 @@ pygame.mixer.init()
 
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent
-music_file = BASE_DIR / "Music" / "menu_music.mp3"
-
-pygame.mixer.music.load(str(music_file))
+pygame.mixer.music.load(resource_path("Music/menu_music.mp3"))
 
 pygame.mixer.music.set_volume(0.3) # 30% volume
 pygame.mixer.music.play(-1) # loop forever
 
-select_sound = pygame.mixer.Sound(str(BASE_DIR / "Sounds" / "select_sound.wav"))
-return_sound = pygame.mixer.Sound(str(BASE_DIR / "Sounds" / "return_sound.wav" ))
-esc_sound = pygame.mixer.Sound(str(BASE_DIR / "Sounds" / "esc_sound.wav"))
+select_sound = pygame.mixer.Sound(resource_path("Sounds/select_sound.wav"))
+return_sound = pygame.mixer.Sound(resource_path("Sounds/return_sound.wav"))
+esc_sound = pygame.mixer.Sound(resource_path("Sounds/esc_sound.wav"))
 
 screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("Ashbrook Village v1.0")
@@ -101,7 +111,7 @@ def draw_treasury():
     screen.blit(gold, gold_rect)
 
 
-villagers_file = BASE_DIR / "Villagers.json"
+villagers_file = resource_path("Villagers.json")
 with open(villagers_file, "r") as file:
     villagers = json.load(file)
 
